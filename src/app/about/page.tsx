@@ -6,7 +6,7 @@ import { STATIC_CONTENT } from "@/data/siteContent";
 
 export default function AboutPage() {
   return (
-    <div className="bg-white pt-28 pb-20 min-h-screen">
+    <div className="bg-[#F7F5F0] pt-32 md:pt-36 pb-20 min-h-screen">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
 
         {/* Header */}

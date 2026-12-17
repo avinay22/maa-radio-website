@@ -24,21 +24,18 @@ export default function AccessoriesPage() {
   }, []);
 
   return (
-    <div className="bg-slate-50/50 pt-28 pb-20 min-h-screen relative">
-      {/* Ambient background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-72 bg-gradient-to-b from-sky-200/20 via-blue-200/10 to-transparent blur-3xl pointer-events-none -z-10" />
-
+    <div className="bg-[#F7F5F0] pt-32 md:pt-36 pb-20 min-h-screen relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
 
         {/* Editorial Page Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 border-b border-slate-200/80 pb-10 mb-12 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 border-b border-[#E5E0D8] pb-10 mb-12 items-end">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-[11px] font-bold tracking-wider uppercase mb-3">
-              <Sparkles size={12} className="text-sky-600" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E5E0D8] text-[#9A7B4F] text-[10px] font-bold tracking-[0.18em] uppercase mb-3">
+              <Sparkles size={12} className="text-[#7A2E2E]" />
               <span>Genuine Smartphone Gear</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              Premium Mobile Accessories
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#141210] tracking-tight leading-tight font-display">
+              Premium Mobile <span className="font-editorial italic font-normal text-[#7A2E2E]">Accessories</span>
             </h1>
             <p className="text-slate-600 text-sm sm:text-base mt-3 max-w-xl leading-relaxed">
               Don&apos;t compromise your smartphone with substandard peripherals. Maa Radio offers certified fast chargers, military-grade cases, and heavy-duty cables engineered for safety and battery longevity.

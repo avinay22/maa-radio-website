@@ -79,20 +79,17 @@ function ProductsCatalog() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50/50 pt-28 pb-20 relative">
-      {/* Ambient background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-64 bg-sky-200/20 blur-3xl pointer-events-none -z-10" />
-
+    <div className="min-h-screen bg-[#F7F5F0] pt-32 md:pt-36 pb-20 relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
 
         {/* Page Header */}
-        <div className="border-b border-slate-200/80 pb-8 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="border-b border-[#E5E0D8] pb-8 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-[11px] font-bold tracking-wider uppercase mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E5E0D8] text-[#9A7B4F] text-[10px] font-bold tracking-[0.18em] uppercase mb-3">
               <span>Verified Store Inventory</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-              Smartphones &amp; Gadgets
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#141210] tracking-tight font-display">
+              Smartphones &amp; <span className="font-editorial italic font-normal text-[#7A2E2E]">Gadgets</span>
             </h1>
           </div>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">

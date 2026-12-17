@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -65,7 +65,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-[#7A2E2E] selection:text-white">
         <Navbar />
         <main className="flex-grow">{children}</main>
         <Footer />

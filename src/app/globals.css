@@ -1,20 +1,25 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
-  --background: #FFFFFF;
-  --background-secondary: #F8F9FA;
-  --foreground: #0F172A;
-  --foreground-muted: #64748B;
+  --font-space: "Space Grotesk";
+  --font-instrument: "Instrument Serif";
+  --background: #F7F5F0;
+  --background-secondary: #EFECE6;
+  --surface: #FFFFFF;
+  --foreground: #141210;
+  --foreground-muted: #635E57;
   --accent: #7A2E2E;
-  --accent-hover: #5F2222;
-  --accent-secondary: #8A6A44;
-  --accent-secondary-hover: #6E5333;
-  --border-color: #E2E8F0;
+  --accent-hover: #5D2020;
+  --accent-secondary: #9A7B4F;
+  --accent-secondary-hover: #7D623C;
+  --border-color: #E5E0D8;
 }
 
 @theme {
   --color-background: var(--background);
   --color-background-secondary: var(--background-secondary);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-foreground-muted: var(--foreground-muted);
   --color-accent: var(--accent);
@@ -23,10 +28,12 @@
   --color-accent-secondary-hover: var(--accent-secondary-hover);
   --color-border: var(--border-color);
 
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  
-  --animate-marquee: marquee 35s linear infinite;
-  
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-space), var(--font-jakarta), system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+
+  --animate-marquee: marquee 36s linear infinite;
+
   @keyframes marquee {
     0% { transform: translateX(0%); }
     100% { transform: translateX(-50%); }
@@ -46,18 +53,18 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Modern luxury scrollbar */
+/* Refined showroom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F1F5F9;
+  background: var(--background-secondary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #C9C2B6;
   border-radius: 9999px;
 }
 
@@ -65,7 +72,7 @@ body {
   background: var(--accent);
 }
 
-/* Text balance utilities */
+/* Typography utilities */
 .text-balance {
   text-wrap: balance;
 }
@@ -74,18 +81,29 @@ body {
   text-wrap: pretty;
 }
 
-/* Modern tech styling utilities */
-.glass-nav {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+.font-display {
+  font-family: var(--font-display);
 }
 
-.ambient-hero-glow {
-  background: radial-gradient(circle at 75% 20%, rgba(122, 46, 46, 0.08) 0%, rgba(138, 106, 68, 0.06) 45%, transparent 70%);
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Showroom glass & architectural textures */
+.glass-nav {
+  background: rgba(247, 245, 240, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.showroom-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(20, 18, 16, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 18, 16, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .marquee-mask {
-  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
