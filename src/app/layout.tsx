@@ -65,7 +65,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-[#7A2E2E] selection:text-white">
+      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-[#C86D3B] selection:text-white">
         <Navbar />
         <main className="flex-grow">{children}</main>
         <Footer />

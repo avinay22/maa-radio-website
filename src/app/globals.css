@@ -1,19 +1,19 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
   --font-space: "Space Grotesk";
-  --font-instrument: "Instrument Serif";
-  --background: #F7F5F0;
-  --background-secondary: #EFECE6;
+  --font-mono: "JetBrains Mono";
+  --background: #F2EFE9;
+  --background-secondary: #E6E1D8;
   --surface: #FFFFFF;
-  --foreground: #141210;
-  --foreground-muted: #635E57;
-  --accent: #7A2E2E;
-  --accent-hover: #5D2020;
-  --accent-secondary: #9A7B4F;
-  --accent-secondary-hover: #7D623C;
-  --border-color: #E5E0D8;
+  --foreground: #18181B;
+  --foreground-muted: #52525B;
+  --accent: #C86D3B;
+  --accent-hover: #A85528;
+  --accent-secondary: #111916;
+  --accent-secondary-hover: #1E2C27;
+  --border-color: #D4CEC3;
 }
 
 @theme {
@@ -30,7 +30,7 @@
 
   --font-sans: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: var(--font-space), var(--font-jakarta), system-ui, sans-serif;
-  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 
   --animate-marquee: marquee 36s linear infinite;
 
@@ -53,7 +53,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Refined showroom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -64,15 +63,14 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C9C2B6;
-  border-radius: 9999px;
+  background: #B8B0A2;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
 
-/* Typography utilities */
 .text-balance {
   text-wrap: balance;
 }
@@ -85,22 +83,30 @@ body {
   font-family: var(--font-display);
 }
 
-.font-editorial {
-  font-family: var(--font-serif);
+.font-tech {
+  font-family: var(--font-mono);
 }
 
-/* Showroom glass & architectural textures */
 .glass-nav {
-  background: rgba(247, 245, 240, 0.88);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(242, 239, 233, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
-.showroom-grid-pattern {
+/* Tactile PCB dot-matrix + subtle copper trace grid */
+.pcb-bench-bg {
+  background-color: #111916;
   background-image:
-    linear-gradient(to right, rgba(20, 18, 16, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 18, 16, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
+    radial-gradient(rgba(200, 109, 59, 0.28) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px, 48px 48px, 48px 48px;
+}
+
+/* Technical drafting dot grid for light surfaces */
+.drafting-dots {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 .marquee-mask {

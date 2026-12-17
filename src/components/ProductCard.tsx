@@ -5,9 +5,6 @@ import { MessageSquare, Eye, Sparkles, CheckCircle, AlertCircle, Package, Chevro
 import { Product } from "@/data/products";
 import { STATIC_CONTENT } from "@/data/siteContent";
 
-/**
- * Formats any price input into Indian Currency format (e.g. ₹16,499)
- */
 export function formatPrice(price?: string | number): string {
   if (price === undefined || price === null || price === "") return "";
   const str = String(price).trim();
@@ -21,9 +18,6 @@ export function formatPrice(price?: string | number): string {
   return `₹${formatted}`;
 }
 
-/**
- * Extracts or computes the discount badge text (e.g. "20% OFF")
- */
 export function getDiscountBadge(
   original?: string | number,
   discount?: string | number,
@@ -47,9 +41,6 @@ export function getDiscountBadge(
   return "";
 }
 
-/**
- * Calculates effective pricing and discount status for any product
- */
 export function calculateProductPricing(product: {
   originalPrice?: string | number;
   discountPrice?: string | number;
@@ -142,10 +133,10 @@ export default function ProductCard({
   return (
     <div
       onClick={() => onViewDetails(product)}
-      className={`relative bg-white rounded-2xl border transition-all duration-300 flex flex-col justify-between p-5 group cursor-pointer hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#141210]/8 ${
+      className={`relative bg-white rounded-lg border transition-all duration-200 flex flex-col justify-between p-4 sm:p-5 group cursor-pointer hover:-translate-y-1 hover:shadow-lg ${
         product.featured
-          ? "border-[#9A7B4F]/60 ring-1 ring-[#9A7B4F]/20"
-          : "border-[#E5E0D8] hover:border-[#7A2E2E]/45"
+          ? "border-[#C86D3B]/60 ring-1 ring-[#C86D3B]/20"
+          : "border-[#D4CEC3] hover:border-[#18181B]"
       } ${className}`}
     >
       <div>
@@ -153,24 +144,24 @@ export default function ProductCard({
         <div className="flex flex-wrap items-center justify-between gap-1.5 mb-3 min-h-[22px]">
           <div className="flex flex-wrap items-center gap-1.5">
             {product.featured && (
-              <span className="text-[9px] bg-[#141210] text-[#F7F5F0] px-2.5 py-0.5 font-bold uppercase tracking-wider rounded-full flex items-center gap-1">
-                <Sparkles size={9} className="text-amber-300" /> Featured
+              <span className="text-[9px] bg-[#111916] text-amber-300 px-2 py-0.5 font-bold font-tech uppercase tracking-wider rounded flex items-center gap-1">
+                <Sparkles size={9} /> FEATURED
               </span>
             )}
             {product.newArrival && (
-              <span className="text-[9px] bg-[#F7F5F0] border border-[#E5E0D8] text-[#141210] px-2.5 py-0.5 font-bold uppercase tracking-wider rounded-full">
-                New
+              <span className="text-[9px] bg-[#F2EFE9] border border-[#D4CEC3] text-[#18181B] px-2 py-0.5 font-bold font-tech uppercase tracking-wider rounded">
+                NEW
               </span>
             )}
             {product.bestSeller && (
-              <span className="text-[9px] bg-[#7A2E2E]/10 border border-[#7A2E2E]/25 text-[#7A2E2E] px-2.5 py-0.5 font-bold uppercase tracking-wider rounded-full">
-                Best Seller
+              <span className="text-[9px] bg-[#C86D3B]/15 border border-[#C86D3B]/35 text-[#A85528] px-2 py-0.5 font-bold font-tech uppercase tracking-wider rounded">
+                TOP
               </span>
             )}
           </div>
 
           <span
-            className={`text-[9px] font-bold uppercase px-2 py-0.5 rounded-full border flex items-center gap-1 ${
+            className={`text-[9px] font-bold font-tech uppercase px-2 py-0.5 rounded border flex items-center gap-1 ${
               product.stockStatus === "In Stock" || product.stockStatus === "Limited Stock"
                 ? "bg-emerald-50 text-emerald-800 border-emerald-200"
                 : "bg-red-50 text-red-700 border-red-200"
@@ -185,8 +176,8 @@ export default function ProductCard({
           </span>
         </div>
 
-        {/* Product Image Stage with Interactive Multi-photo Browsing */}
-        <div className="aspect-[4/3] w-full bg-[#F7F5F0] border border-[#E5E0D8]/80 rounded-xl p-4 mb-4 flex items-center justify-center overflow-hidden relative group/img">
+        {/* Product Image Stage */}
+        <div className="aspect-[4/3] w-full bg-[#F2EFE9] border border-[#D4CEC3] rounded-md p-4 mb-4 flex items-center justify-center overflow-hidden relative group/img">
           {currentImage ? (
             <img
               src={currentImage}
@@ -195,24 +186,23 @@ export default function ProductCard({
               loading="lazy"
             />
           ) : (
-            <div className="text-[#C9C2B6] flex flex-col items-center gap-1">
+            <div className="text-zinc-300 flex flex-col items-center gap-1">
               <Package size={38} />
             </div>
           )}
 
           {discountBadge && (
-            <div className="absolute top-2.5 left-2.5 z-10 bg-[#7A2E2E] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-md uppercase tracking-wider font-display">
+            <div className="absolute top-2 left-2 z-10 bg-[#D9381E] text-white text-[10px] font-bold font-tech px-2 py-0.5 rounded uppercase tracking-wider">
               {discountBadge}
             </div>
           )}
 
-          {/* Navigation Arrows for Multiple Photos */}
           {images.length > 1 && (
             <>
               <button
                 type="button"
                 onClick={handlePrevPhoto}
-                className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white/95 hover:bg-white text-[#141210] shadow-sm border border-[#E5E0D8] flex items-center justify-center transition-all opacity-0 group-hover/img:opacity-100 cursor-pointer"
+                className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded bg-white/95 hover:bg-white text-[#18181B] shadow-sm border border-[#D4CEC3] flex items-center justify-center transition-all opacity-0 group-hover/img:opacity-100 cursor-pointer"
                 title="Previous photo"
               >
                 <ChevronLeft size={14} />
@@ -220,14 +210,13 @@ export default function ProductCard({
               <button
                 type="button"
                 onClick={handleNextPhoto}
-                className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded-full bg-white/95 hover:bg-white text-[#141210] shadow-sm border border-[#E5E0D8] flex items-center justify-center transition-all opacity-0 group-hover/img:opacity-100 cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-7 h-7 rounded bg-white/95 hover:bg-white text-[#18181B] shadow-sm border border-[#D4CEC3] flex items-center justify-center transition-all opacity-0 group-hover/img:opacity-100 cursor-pointer"
                 title="Next photo"
               >
                 <ChevronRight size={14} />
               </button>
 
-              {/* Dot Indicators */}
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-[#141210]/65 backdrop-blur-xs px-2.5 py-1 rounded-full">
+              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-[#111916]/75 px-2.5 py-1 rounded">
                 {images.map((_, i) => (
                   <button
                     key={i}
@@ -236,8 +225,8 @@ export default function ProductCard({
                       e.stopPropagation();
                       setActiveIdx(i);
                     }}
-                    className={`h-1.5 rounded-full transition-all ${
-                      activeIdx === i ? "bg-white w-3" : "bg-white/50 hover:bg-white w-1.5"
+                    className={`h-1.5 rounded-sm transition-all ${
+                      activeIdx === i ? "bg-[#C86D3B] w-3" : "bg-white/50 hover:bg-white w-1.5"
                     }`}
                     title={`View photo ${i + 1}`}
                   />
@@ -248,46 +237,46 @@ export default function ProductCard({
         </div>
 
         {/* Brand & Name */}
-        <div className="mb-2.5">
-          <span className="text-[10px] font-bold text-[#9A7B4F] uppercase tracking-[0.14em] block">
+        <div className="mb-2">
+          <span className="text-[10px] font-bold font-tech text-[#C86D3B] uppercase tracking-[0.14em] block">
             {product.brand}
           </span>
-          <h3 className="text-base font-bold text-[#141210] mt-0.5 group-hover:text-[#7A2E2E] transition-colors line-clamp-1">
+          <h3 className="text-base font-bold text-[#18181B] mt-0.5 group-hover:text-[#C86D3B] transition-colors line-clamp-1 font-display">
             {product.name}
           </h3>
         </div>
 
-        {/* Price Hierarchy Section */}
-        <div className="flex items-baseline flex-wrap gap-2 mb-3">
+        {/* Price Hierarchy */}
+        <div className="flex items-baseline flex-wrap gap-2 mb-2.5">
           {mainPrice ? (
-            <span className="text-xl sm:text-2xl font-bold text-[#141210] tracking-tight font-display tabular-nums">
+            <span className="text-xl sm:text-2xl font-bold text-[#18181B] tracking-tight font-tech tabular-nums">
               {mainPrice}
             </span>
           ) : (
-            <span className="text-sm font-semibold text-[#635E57]">
+            <span className="text-sm font-semibold text-zinc-500">
               Price on request
             </span>
           )}
 
           {oldPrice && (
-            <span className="text-xs sm:text-sm text-[#A8A095] line-through font-medium font-display tabular-nums">
+            <span className="text-xs sm:text-sm text-zinc-400 line-through font-medium font-tech tabular-nums">
               {oldPrice}
             </span>
           )}
         </div>
 
-        {/* Description snippet */}
-        <p className="text-xs text-[#635E57] leading-relaxed line-clamp-2 mb-3">
+        {/* Description */}
+        <p className="text-xs text-[#52525B] leading-relaxed line-clamp-2 mb-3">
           {product.description}
         </p>
 
-        {/* Specifications preview badges */}
+        {/* Specs */}
         {Array.isArray(product.specifications) && product.specifications.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mb-4">
             {product.specifications.slice(0, 2).map((spec, i) => (
               <span
                 key={i}
-                className="text-[10px] text-[#635E57] bg-[#F7F5F0] border border-[#E5E0D8] px-2.5 py-0.5 rounded-md tracking-wide line-clamp-1 max-w-full font-medium"
+                className="text-[10px] font-tech text-[#52525B] bg-[#F2EFE9] border border-[#D4CEC3] px-2 py-0.5 rounded tracking-wide line-clamp-1 max-w-full"
               >
                 {spec}
               </span>
@@ -296,25 +285,25 @@ export default function ProductCard({
         )}
       </div>
 
-      {/* Action Buttons Row */}
-      <div className="pt-3 border-t border-[#EFECE6] grid grid-cols-2 gap-2 mt-auto">
+      {/* Action Buttons */}
+      <div className="pt-3 border-t border-[#E6E1D8] grid grid-cols-2 gap-2 mt-auto">
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation();
             onViewDetails(product);
           }}
-          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-[#E5E0D8] hover:border-[#141210] text-[#141210] hover:bg-[#F7F5F0] text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md border border-[#D4CEC3] hover:border-[#18181B] text-[#18181B] hover:bg-[#F2EFE9] text-[11px] font-bold font-tech uppercase tracking-wider transition-all cursor-pointer"
         >
           <Eye size={13} />
-          Details
+          Specs
         </button>
         <a
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#141210] hover:bg-[#7A2E2E] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md bg-[#18181B] hover:bg-[#C86D3B] text-white text-[11px] font-bold font-tech uppercase tracking-wider transition-colors cursor-pointer"
         >
           <MessageSquare size={13} />
           Enquire
